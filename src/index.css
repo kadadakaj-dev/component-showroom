@@ -1,0 +1,161 @@
+:root {
+  --primary-gradient: linear-gradient(135deg, #48aff0 0%, #106ba3 100%);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-main: #f5f8fa;
+  --text-muted: #a7b6c2;
+  --bg-dark: #10161a;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(203, 100%, 15%, 1) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(190, 80%, 20%, 1) 0, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Glassmorphism Containers */
+.glass-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-container:hover {
+  border-color: rgba(72, 175, 240, 0.3);
+}
+
+/* Landing Page Specifics */
+.hero-section {
+  padding: 8rem 2rem;
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #48aff0;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* BlueprintJS Styling Overrides for Dark Mode */
+.bp6-dark {
+  background-color: transparent !important;
+}
+
+.demo-component-wrapper {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+/* Architecture Visualization */
+.arch-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 2rem;
+  padding: 4rem 2rem;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.arch-box {
+  background: rgba(72, 175, 240, 0.05);
+  border: 1px solid rgba(72, 175, 240, 0.2);
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  position: relative;
+  min-width: 200px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.arch-box:hover {
+  background: rgba(72, 175, 240, 0.1);
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(72, 175, 240, 0.5);
+}
+
+.arch-connector {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, #48aff0, transparent);
+  align-self: center;
+}
+
+.arch-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #48aff0;
+}
+
+.arch-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+
